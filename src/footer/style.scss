@@ -1,43 +1,52 @@
 .wp-block-lohko-footer {
+	// Stacked on mobile, the sections need more room between them than
+	// side by side. A theme can change both.
+	--lohko-footer-gap: 1rem;
+	--lohko-footer-gap-mobile: 2rem;
+
+	// On mobile the sections stack in the page order (left, middle, right,
+	// bottom, copyright); the named areas only on wider screens, so an empty
+	// section leaves no empty row (and no extra gap) on mobile.
 	display: grid;
-	gap: 1rem;
-	grid-template-areas:
-		"left"
-		"middle"
-		"right"
-		"bottom"
-		"copyright";
+	gap: var(--lohko-footer-gap-mobile);
 
 	@media (min-width: 782px) {
+		gap: var(--lohko-footer-gap);
 		grid-template-areas:
 			"left middle right"
 			"copyright bottom bottom";
+
+		.lohko-footer__left {
+			grid-area: left;
+		}
+
+		.lohko-footer__middle {
+			grid-area: middle;
+		}
+
+		.lohko-footer__right {
+			grid-area: right;
+		}
+
+		.lohko-footer__bottom {
+			grid-area: bottom;
+		}
+
+		.lohko-footer__copyright {
+			grid-area: copyright;
+		}
 	}
 
-	.lohko-footer__left {
-		grid-area: left;
-	}
-
-	.lohko-footer__middle {
-		grid-area: middle;
-	}
-
-	.lohko-footer__right {
-		grid-area: right;
-	}
-
-	.lohko-footer__bottom {
-		grid-area: bottom;
-	}
-
-	.lohko-footer__copyright {
-		grid-area: copyright;
+	// A section with nothing in it takes no room.
+	.lohko-footer__section:not(.lohko-footer__copyright):not(:has(*)) {
+		display: none;
 	}
 
 	/* The block's logo or the site logo, linked to the front page. */
 	.lohko-footer__logo {
 		display: block;
 		width: fit-content;
+		margin-block-end: 1rem;
 
 		// 1.5 times the header logo's caps; a theme can change them.
 		img,
